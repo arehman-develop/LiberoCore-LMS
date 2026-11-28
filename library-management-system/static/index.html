@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="archival">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiberoCore LMS — Enterprise Integrated Library System &amp; OPAC</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M8 7h8M8 11h6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">LiberoCore</div>
+          <div class="brand-sub">Integrated Library System</div>
+        </div>
+      </div>
+
+      <div class="nav-group-label">Overview &amp; Discovery</div>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+          <span class="nav-label">Executive Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="opac">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <span class="nav-label">OPAC &amp; Self-Service</span>
+        </button>
+
+        <div class="nav-group-label">Core ILS Modules</div>
+        <button class="nav-item" data-view="cataloging">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="nav-label">Cataloging &amp; MARC21</span>
+        </button>
+        <button class="nav-item" data-view="circulation">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+          <span class="nav-label">Circulation &amp; Holds</span>
+          <span class="nav-pill hidden" id="nav-overdue-pill">0</span>
+        </button>
+        <button class="nav-item" data-view="patrons">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-label">Patrons &amp; Members</span>
+        </button>
+        <button class="nav-item" data-view="acquisitions">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+          <span class="nav-label">Acquisitions &amp; Funds</span>
+        </button>
+        <button class="nav-item" data-view="serials">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <span class="nav-label">Serials &amp; Periodicals</span>
+        </button>
+
+        <div class="nav-group-label">Analytics &amp; Schema</div>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <span class="nav-label">Reports &amp; Analytics</span>
+        </button>
+        <button class="nav-item" data-view="schema">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+          <span class="nav-label">Database Design &amp; ERD</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="branch-badge">
+          <span class="dot-online"></span>
+          <span>3 Branches Synced Live</span>
+        </div>
+        <div class="muted-xs">SQLite • MARC21 • RFID / Barcode</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <div>
+            <h1 id="view-title" class="page-title">Executive Dashboard</h1>
+            <p id="view-subtitle" class="page-subtitle">Unified operations across cataloging, circulation, acquisitions, serials, and OPAC</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="cmd-trigger" id="cmd-palette-btn" title="Global Search &amp; Quick Commands (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Quick Search...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <div class="theme-picker" title="Switch Visual Theme">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <select id="theme-select" aria-label="Color Theme">
+              <option value="archival">Archival Ivory</option>
+              <option value="midnight">Midnight Velvet</option>
+              <option value="civic">Modern Civic</option>
+            </select>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Portal Mode">
+            <button class="mode-btn active" id="mode-staff-btn">Staff</button>
+            <button class="mode-btn" id="mode-opac-btn">Public OPAC</button>
+          </div>
+          <button class="btn btn-primary" id="quick-checkout-top-btn">+ Check-Out / In</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmd-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Global Command Palette">
+    <div class="cmd-card">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" placeholder="Search books, barcodes (LIB-10001), patrons (PAT-2026-001), or jump to a module..." autocomplete="off" />
+        <button class="btn btn-sm" id="cmd-close-btn">Esc</button>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
